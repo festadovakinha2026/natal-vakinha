@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Festa de final de ano do Vakinha</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Arial, Helvetica, sans-serif;
+  color: #fff9df;
+  background:
+    radial-gradient(ellipse at 10% 0%, #32572b, transparent 45%),
+    radial-gradient(ellipse at 95% 35%, #173c23, transparent 45%),
+    #002616;
+}
+
+.lights {
+  height: 38px;
+  background:
+    radial-gradient(
+      ellipse at center,
+      #fff9cb 0 12%, #ffcc56 15%,
+      #ffb62455 27%, transparent 65%
+    ) 0 0 / 75px 45px repeat-x;
+}
+
+main {
+  max-width: 960px;
+  margin: 12px auto 30px;
+  border: 1px solid #d5bc7399;
+  border-radius: 26px;
+  overflow: hidden;
+  background: #002719;
+  box-shadow: 0 20px 80px #0006;
+}
+
+header {
+  padding: 30px 20px 20px;
+  text-align: center;
+}
+
+.eyebrow {
+  color: #f3d58c;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+h1 {
+  font-size: clamp(27px, 6vw, 49px);
+  line-height: 1.1;
+  margin: 16px 0 10px;
+}
+
+.brand { color: #00cc68; }
+
+header p {
+  font-size: clamp(20px, 4vw, 28px);
+  margin: 0;
+  color: #f3d58c;
+}
+
+/* Área da vaquinha */
+.hero {
+  position: relative;
+  width: min(100%, 500px);
+  aspect-ratio: 1.15;
+  margin: auto;
+  overflow: hidden;
+  border-radius: 24px;
+  scroll-margin-top: 12px;
+}
+
+/* A imagem nova tem quatro colunas e quatro linhas. */
+.sprite {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  height: 100%;
+  aspect-ratio: 1;
+  transform: translateX(-50%);
+  background-image: url("vaca-reacoes.png?v=8");
+  background-size: 400% 400%;
+  background-repeat: no-repeat;
+}
+
+.hero.waiting .sprite {
+  background-position: 0% 0%;
+  animation: torcida8 1s steps(1, end) infinite;
+}
+
+.hero.sad .sprite {
+  background-position: 0% 66.666667%;
+  animation: tristeza8 1.4s steps(1, end) infinite;
+}
+
+/* Torcida: os oito quadros das duas primeiras linhas. */
+@keyframes torcida8 {
+  0%    { background-position: 0% 0%; }
+  12.5% { background-position: 33.333333% 0%; }
+  25%   { background-position: 66.666667% 0%; }
+  37.5% { background-position: 100% 0%; }
+  50%   { background-position: 0% 33.333333%; }
+  62.5% { background-position: 33.333333% 33.333333%; }
+  75%   { background-position: 66.666667% 33.333333%; }
+  87.5% { background-position: 100% 33.333333%; }
+  100%  { background-position: 0% 0%; }
+}
+
+/* Tristeza: os oito quadros das duas últimas linhas. */
+@keyframes tristeza8 {
+  0%    { background-position: 0% 66.666667%; }
+  12.5% { background-position: 33.333333% 66.666667%; }
+  25%   { background-position: 66.666667% 66.666667%; }
+  37.5% { background-position: 100% 66.666667%; }
+  50%   { background-position: 0% 100%; }
+  62.5% { background-position: 33.333333% 100%; }
+  75%   { background-position: 66.666667% 100%; }
+  87.5% { background-position: 100% 100%; }
+  100%  { background-position: 0% 66.666667%; }
+}
+
+/* Comemoração com o GIF original. */
+.dance {
+  display: none;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 48%;
+}
+
+.hero.happy {
+  width: min(100%, 650px);
+  aspect-ratio: 1.5;
+}
+
+.hero.happy .sprite { display: none; }
+.hero.happy .dance { display: block; }
+
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  box-shadow: inset 0 0 28px 16px #002719;
+  pointer-events: none;
+}
+
+.status {
+  text-align: center;
+  color: #f3d58c;
+  margin: 8px 15px 24px;
+  font-size: 15px;
+}
+
+.prizes { padding: 0 26px 30px; }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.prize {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  background: #fff9ec;
+  color: #123523;
+  border: 2px solid transparent;
+  border-radius: 18px;
+  overflow: hidden;
+  cursor: pointer;
+  font: inherit;
+  text-align: left;
+  transition: transform .2s, border-color .2s;
+}
+
+.prize:hover {
+  transform: translateY(-4px);
+  border-color: #f3d58c;
+}
+
+button:focus-visible {
+  outline: 3px solid #f3d58c;
+  outline-offset: 4px;
+}
+
+.prize img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+
+.name {
+  display: block;
+  padding: 16px 14px 10px;
+  font-size: 17px;
+  font-weight: bold;
+  line-height: 1.35;
+}
+
+.choose {
+  display: block;
+  margin: auto 14px 14px;
+  padding: 11px;
+  background: #006f3c;
+  border-radius: 9px;
+  color: white;
+  text-align: center;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.result {
+  margin: 0 26px 25px;
+  padding: 24px;
+  text-align: center;
+  border-radius: 18px;
+  border: 1px solid #e6cb7c;
+  background: #123d2b;
+}
+
+[hidden] { display: none !important; }
+
+.result h2 {
+  color: #f3d58c;
+  margin: 0 0 12px;
+}
+
+.result p {
+  font-size: 18px;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.retry {
+  margin-top: 20px;
+  padding: 13px 24px;
+  border: 0;
+  border-radius: 10px;
+  background: #f3d58c;
+  color: #123523;
+  font: inherit;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+footer {
+  text-align: center;
+  color: #d4c695;
+  padding: 0 15px 24px;
+  font-size: 12px;
+}
+
+.confetti {
+  position: fixed;
+  top: -25px;
+  width: 9px;
+  height: 17px;
+  pointer-events: none;
+  z-index: 20;
+  animation: fall 3.5s linear forwards;
+}
+
+@keyframes fall {
+  to {
+    transform: translate(var(--drift), 110vh) rotate(650deg);
+  }
+}
+
+@media (max-width: 600px) {
+  main {
+    margin: 8px 10px 20px;
+    border-radius: 21px;
+  }
+
+  header { padding-top: 25px; }
+  .grid { grid-template-columns: 1fr; gap: 13px; }
+  .prizes { padding: 0 17px 24px; }
+
+  .prize {
+    display: grid;
+    grid-template-columns: 112px 1fr;
+    grid-template-rows: 1fr auto;
+  }
+
+  .prize img {
+    grid-row: 1 / 3;
+    height: 100%;
+    min-height: 138px;
+  }
+
+  .name {
+    font-size: 16px;
+    padding: 14px 12px 10px;
+  }
+
+  .choose {
+    margin: 0 12px 12px;
+    font-size: 13px;
+  }
+
+  .result {
+    margin: 0 17px 24px;
+    padding: 20px 16px;
+  }
+
+  .result p { font-size: 17px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+</style>
+</head>
+
+<body>
+<div class="lights" aria-hidden="true"></div>
+
+<main>
+  <header>
+    <div class="eyebrow">É hora de celebrar!</div>
+    <h1>
+      Festa de final de ano<br>
+      do <span class="brand">Vakinha</span>
+    </h1>
+    <p>Escolha aqui o seu prêmio</p>
+  </header>
+
+  <div class="hero waiting" id="hero"
+       role="img" aria-label="Vaquinha torcendo por você">
+    <div class="sprite" aria-hidden="true"></div>
+    <img class="dance" src="convite.gif" alt="">
+  </div>
+
+  <p class="status" id="status">
+    A vaquinha está na torcida por você!
+  </p>
+
+  <section class="result" id="result"
+           aria-live="polite" aria-atomic="true" hidden>
+    <h2 id="resultTitle" tabindex="-1"></h2>
+    <p id="resultMessage"></p>
+
+    <button class="retry" id="retry" type="button">
+      Tentar novamente
+    </button>
+  </section>
+
+  <section class="prizes" id="prizes"
+           aria-label="Escolha seu prêmio">
+    <div class="grid">
+
+      <button class="prize" type="button" data-prize="farofa">
+        <img src="farofa.png" alt="Farofa temperada Yka">
+        <span class="name">
+          Farofa temperada Yka — 180 g
+        </span>
+        <span class="choose">Quero esse prêmio</span>
+      </button>
+
+      <button class="prize" type="button" data-prize="salgadinho">
+        <img src="salgadinho.png"
+             alt="Salgadinho Cristal sabor cebola">
+        <span class="name">
+          Meio pacote de salgadinho Cristal sabor cebola
+        </span>
+        <span class="choose">Quero esse prêmio</span>
+      </button>
+
+      <button class="prize" type="button" data-prize="mochila">
+        <img src="mochila.png"
+             alt="Mochila personalizada Vakinha">
+        <span class="name">
+          Mochila nylon personalizada Vakinha
+        </span>
+        <span class="choose">Quero esse prêmio</span>
+      </button>
+
+    </div>
+  </section>
+
+  <footer>
+    Uma surpresa de Natal para quem faz parte dessa história.
+  </footer>
+</main>
+
+<script>
+const hero = document.getElementById("hero");
+const statusText = document.getElementById("status");
+const prizes = document.getElementById("prizes");
+const result = document.getElementById("result");
+const resultTitle = document.getElementById("resultTitle");
+const resultMessage = document.getElementById("resultMessage");
+const retry = document.getElementById("retry");
+
+const reducedMotion = window.matchMedia(
+  "(prefers-reduced-motion: reduce)"
+);
+
+let lastChoice = null;
+
+function celebrate() {
+  if (reducedMotion.matches) return;
+
+  const colors = [
+    "#f3d58c",
+    "#00be61",
+    "#ffffff",
+    "#e9ae35"
+  ];
+
+  for (let i = 0; i < 55; i++) {
+    const piece = document.createElement("span");
+
+    piece.className = "confetti";
+    piece.setAttribute("aria-hidden", "true");
+
+    piece.style.left = Math.random() * 100 + "vw";
+    piece.style.background = colors[i % colors.length];
+    piece.style.animationDelay = Math.random() * 0.7 + "s";
+
+    piece.style.setProperty(
+      "--drift",
+      (Math.random() - 0.5) * 220 + "px"
+    );
+
+    document.body.appendChild(piece);
+
+    setTimeout(() => {
+      piece.remove();
+    }, 4500);
+  }
+}
+
+document.querySelectorAll("[data-prize]").forEach(button => {
+  button.addEventListener("click", () => {
+    lastChoice = button;
+
+    const won = button.dataset.prize === "mochila";
+
+    hero.className = won ? "hero happy" : "hero sad";
+
+    hero.setAttribute(
+      "aria-label",
+      won
+        ? "Vaquinha dançando de alegria"
+        : "Vaquinha triste"
+    );
+
+    prizes.hidden = true;
+    result.hidden = false;
+    retry.hidden = won;
+
+    if (won) {
+      statusText.textContent = "Agora é só comemorar!";
+      resultTitle.textContent = "Parabéns!";
+
+      resultMessage.textContent =
+        "Procure o Departamento de Pessoal na segunda-feira (14/12) " +
+        "para resgatar o seu prêmio. Feliz Natal!";
+
+      celebrate();
+    } else {
+      statusText.textContent =
+        "Poxa… vamos tentar mais uma vez?";
+
+      resultTitle.textContent =
+        "Esse item está esgotado!";
+
+      resultMessage.textContent =
+        "Infelizmente a procura por esse item foi muito alta e o item " +
+        "está esgotado. Tente novamente";
+    }
+
+    resultTitle.focus({ preventScroll: true });
+
+    hero.scrollIntoView({
+      behavior: reducedMotion.matches ? "auto" : "smooth",
+      block: "start"
+    });
+  });
+});
+
+retry.addEventListener("click", () => {
+  hero.className = "hero waiting";
+
+  hero.setAttribute(
+    "aria-label",
+    "Vaquinha torcendo por você"
+  );
+
+  result.hidden = true;
+  prizes.hidden = false;
+
+  statusText.textContent =
+    "A vaquinha está na torcida por você!";
+
+  if (lastChoice) {
+    lastChoice.focus({ preventScroll: true });
+  }
+});
+</script>
+</body>
+</html>
