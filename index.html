@@ -846,7 +846,13 @@ cards.forEach(card => {
     phase = prize.won ? "won" : "wrong";
 
     // A foto e o nome só aparecem na tela de resultado.
-    resultImage.src = prize.image;
+    resultImage.style.visibility = "hidden";
+
+    resultImage.onload = () => {
+    resultImage.style.visibility = "visible";
+  };
+
+resultImage.src = prize.image;
     resultImage.alt = prize.name;
     prizeName.textContent = prize.name;
 
