@@ -12,23 +12,22 @@
 
 <style>
 :root {
-  --verde: #B1FA46;
-  --preto: #000000;
-  --branco: #FFFFFF;
-  --grafite: #262626;
+  --green: #B1FA46;
+  --black: #000000;
+  --white: #FFFFFF;
+  --gray: #262626;
 }
 
 * { box-sizing: border-box; }
+[hidden] { display: none !important; }
 
 body {
   margin: 0;
-  background: var(--preto);
-  color: var(--branco);
+  background: var(--black);
+  color: var(--white);
   font-family: "Lato", Arial, sans-serif;
   font-weight: 700;
 }
-
-[hidden] { display: none !important; }
 
 button {
   font: inherit;
@@ -36,7 +35,7 @@ button {
 }
 
 button:focus-visible {
-  outline: 3px solid var(--branco);
+  outline: 3px solid white;
   outline-offset: 5px;
 }
 
@@ -49,9 +48,9 @@ button:focus-visible {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  gap: 15px;
   padding: 22px 0;
-  border-bottom: 1px solid var(--grafite);
+  border-bottom: 1px solid var(--gray);
 }
 
 .event-name {
@@ -59,26 +58,21 @@ button:focus-visible {
   font-size: 15px;
 }
 
-.pill {
-  display: inline-block;
-  padding: 10px 17px;
-  border-radius: 999px;
-  background: var(--verde);
-  color: var(--preto);
-  font-size: 13px;
-  white-space: nowrap;
-}
-
 .sound-button {
-  border: 1px solid var(--verde);
-  border-radius: 999px;
   padding: 10px 16px;
+  border: 1px solid var(--green);
+  border-radius: 999px;
   background: transparent;
-  color: var(--verde);
+  color: var(--green);
   white-space: nowrap;
 }
 
-h1, h2, .big-title {
+header {
+  text-align: center;
+  padding: 32px 0 12px;
+}
+
+h1, h2 {
   font-family: "Montserrat", Arial, sans-serif;
   font-weight: 900;
   text-transform: uppercase;
@@ -86,85 +80,42 @@ h1, h2, .big-title {
   line-height: .95;
 }
 
+h1 {
+  margin: 0 0 16px;
+  color: var(--green);
+  font-size: clamp(35px, 7vw, 66px);
+}
+
 .support {
   font-family: "Montserrat", Arial, sans-serif;
   font-weight: 800;
   font-style: italic;
-  line-height: 1.25;
+  font-size: clamp(18px, 4vw, 25px);
+  line-height: 1.3;
+  margin: 0;
 }
 
-.intro {
-  min-height: 100svh;
-  display: flex;
-  flex-direction: column;
+.music-area {
+  text-align: center;
+  margin: 15px 0 0;
 }
 
-.intro-content {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: center;
-  padding: 55px 0;
-}
-
-.intro h1 {
-  font-size: clamp(44px, 9vw, 100px);
-  max-width: 850px;
-  margin: 25px 0 18px;
-  color: var(--verde);
-}
-
-.intro .support {
-  font-size: clamp(25px, 5vw, 45px);
-  margin: 0 0 35px;
-}
-
-.primary {
-  padding: 18px 28px;
-  border: 0;
-  border-radius: 999px;
-  background: var(--verde);
-  color: var(--preto);
-  font-weight: 700;
-  font-size: 18px;
-  transition: transform .2s;
-}
-
-.primary:hover { transform: translateY(-3px); }
-
-.small {
+.sound-status {
+  max-width: 650px;
+  margin: 12px auto;
   color: #cccccc;
+  text-align: center;
   font-size: 14px;
   line-height: 1.5;
 }
 
-.intro .small { margin-top: 18px; }
-
-.page-header {
-  text-align: center;
-  padding: 36px 0 12px;
-}
-
-.page-header h1 {
-  color: var(--verde);
-  font-size: clamp(34px, 7vw, 65px);
-  margin: 0 0 16px;
-}
-
-.page-header .support {
-  margin: 0;
-  font-size: clamp(18px, 4vw, 26px);
-}
-
-/* Animações: imagem com quatro colunas e quatro linhas. */
+/* Vaquinha colorida */
 .hero {
   position: relative;
-  width: min(100%, 500px);
+  width: min(100%, 460px);
   aspect-ratio: 1.15;
-  margin: 10px auto 0;
+  margin: 8px auto 0;
   overflow: hidden;
-  background: var(--preto);
   scroll-margin-top: 12px;
 }
 
@@ -175,23 +126,22 @@ h1, h2, .big-title {
   height: 100%;
   aspect-ratio: 1;
   transform: translateX(-50%);
-  background-image: url("vaca-reacoes.png?v=8");
+  background-image: url("vaca-reacoes.png");
   background-size: 400% 400%;
   background-repeat: no-repeat;
-  filter: grayscale(1);
 }
 
 .hero.waiting .sprite {
   background-position: 0% 0%;
-  animation: torcida8 1s steps(1, end) infinite;
+  animation: torcida 1s steps(1, end) infinite;
 }
 
 .hero.sad .sprite {
   background-position: 0% 66.666667%;
-  animation: tristeza8 1.4s steps(1, end) infinite;
+  animation: tristeza 1.4s steps(1, end) infinite;
 }
 
-@keyframes torcida8 {
+@keyframes torcida {
   0%    { background-position: 0% 0%; }
   12.5% { background-position: 33.333333% 0%; }
   25%   { background-position: 66.666667% 0%; }
@@ -203,7 +153,7 @@ h1, h2, .big-title {
   100%  { background-position: 0% 0%; }
 }
 
-@keyframes tristeza8 {
+@keyframes tristeza {
   0%    { background-position: 0% 66.666667%; }
   12.5% { background-position: 33.333333% 66.666667%; }
   25%   { background-position: 66.666667% 66.666667%; }
@@ -221,7 +171,6 @@ h1, h2, .big-title {
   height: 100%;
   object-fit: cover;
   object-position: 50% 48%;
-  filter: grayscale(1);
 }
 
 .hero.happy {
@@ -236,98 +185,156 @@ h1, h2, .big-title {
   content: "";
   position: absolute;
   inset: 0;
-  box-shadow: inset 0 0 35px 20px var(--preto);
+  box-shadow: inset 0 0 35px 20px black;
   pointer-events: none;
 }
 
 .status {
-  margin: 0 0 23px;
   text-align: center;
-  color: var(--verde);
+  color: var(--green);
+  margin: 0 0 25px;
   line-height: 1.5;
 }
 
-.discover {
-  text-align: center;
+/* Raspadinhas */
+.cards-section {
   padding: 0 0 35px;
 }
 
-.discover .small { margin-bottom: 0; }
-
-.prizes {
-  padding: 5px 0 35px;
-  scroll-margin-top: 20px;
-}
-
-.section-title {
-  margin: 0 0 22px;
+.cards-section h2 {
   text-align: center;
-  color: var(--verde);
-  font-size: clamp(25px, 5vw, 38px);
+  font-size: clamp(24px, 5vw, 35px);
+  margin: 0 0 10px;
 }
 
-.grid {
+.instructions {
+  text-align: center;
+  color: #cccccc;
+  margin: 0 0 23px;
+  line-height: 1.5;
+}
+
+.cards {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 18px;
 }
 
-.prize {
-  display: flex;
-  flex-direction: column;
+.scratch-card {
+  position: relative;
+  min-width: 0;
   padding: 0;
-  background: var(--grafite);
-  color: var(--branco);
-  border: 2px solid var(--grafite);
+  border: 2px solid var(--green);
   border-radius: 22px;
   overflow: hidden;
-  text-align: left;
-  transition: transform .2s, border-color .2s;
+  background: var(--gray);
+  color: white;
+  text-align: center;
+  isolation: isolate;
 }
 
-.prize:hover {
-  transform: translateY(-4px);
-  border-color: var(--verde);
+.scratch-card:disabled {
+  cursor: default;
+  opacity: 1;
 }
 
-.prize img {
+.prize-image {
+  display: block;
   width: 100%;
   aspect-ratio: 1;
   object-fit: cover;
 }
 
 .prize-name {
-  display: block;
-  padding: 17px 15px;
-  font-size: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 90px;
+  padding: 15px;
+  font-size: 17px;
   line-height: 1.35;
 }
 
-.choose {
-  display: block;
-  margin: auto 15px 15px;
-  padding: 12px;
-  border-radius: 999px;
-  background: var(--verde);
-  color: var(--preto);
-  text-align: center;
-  font-size: 15px;
+.cover {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 18px;
+  color: #101010;
+  background:
+    repeating-linear-gradient(
+      125deg,
+      transparent 0 2px,
+      #ffffff26 2px 3px,
+      #00000012 3px 4px
+    ),
+    linear-gradient(
+      125deg,
+      #a3a3a3 0%,
+      #eeeeee 23%,
+      #b8b8b8 45%,
+      #f4f4f4 68%,
+      #a8a8a8 100%
+    );
+  transition: transform .55s ease, opacity .55s ease;
 }
 
+.cover-number {
+  display: flex;
+  width: 72px;
+  height: 72px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--black);
+  color: var(--green);
+  font-family: "Montserrat", Arial, sans-serif;
+  font-weight: 900;
+  font-size: 32px;
+}
+
+.cover-title {
+  font-family: "Montserrat", Arial, sans-serif;
+  font-weight: 900;
+  font-size: clamp(17px, 2.5vw, 24px);
+  line-height: 1.1;
+}
+
+.cover-hint {
+  padding: 10px 15px;
+  background: var(--green);
+  border-radius: 999px;
+  font-size: 13px;
+}
+
+.scratch-card:hover:not(:disabled) .cover {
+  background-position: 12px 0, 0 0;
+}
+
+.scratch-card.revealed .cover {
+  transform: translateY(-105%) rotate(-4deg);
+  opacity: 0;
+}
+
+/* Resultado */
 .result {
   max-width: 720px;
   margin: 0 auto 35px;
-  padding: 28px 24px;
-  border: 2px solid var(--verde);
-  border-radius: 25px;
-  background: var(--grafite);
+  padding: 27px 24px;
   text-align: center;
+  border: 2px solid var(--green);
+  border-radius: 24px;
+  background: var(--gray);
 }
 
 .result h2 {
-  color: var(--verde);
-  font-size: clamp(30px, 6vw, 48px);
   margin: 0 0 18px;
+  color: var(--green);
+  font-size: clamp(30px, 6vw, 48px);
 }
 
 .result p {
@@ -336,26 +343,33 @@ h1, h2, .big-title {
   line-height: 1.6;
 }
 
-.result .primary { margin-top: 24px; }
-
-.audio-help {
-  text-align: center;
-  margin: 0 auto 25px;
+.primary {
+  padding: 16px 26px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--green);
+  color: black;
+  font-size: 17px;
 }
 
-.audio-help button {
-  border: 1px solid var(--verde);
-  padding: 10px 18px;
-  border-radius: 999px;
-  background: transparent;
-  color: var(--verde);
+.result .primary { margin-top: 23px; }
+
+.audio-fallback {
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+audio[controls] {
+  display: block;
+  max-width: 100%;
+  margin: 10px auto;
 }
 
 footer {
-  border-top: 1px solid var(--grafite);
-  text-align: center;
   padding: 22px 0;
+  border-top: 1px solid var(--gray);
   color: #cccccc;
+  text-align: center;
   font-size: 13px;
 }
 
@@ -377,41 +391,39 @@ footer {
 
 @media (max-width: 600px) {
   .container { width: calc(100% - 28px); }
-  .topbar { padding: 17px 0; }
-  .event-name { font-size: 13px; max-width: 170px; }
-  .pill { font-size: 11px; padding: 9px 12px; }
-  .sound-button { font-size: 12px; padding: 9px 12px; }
-  .intro-content { padding: 35px 0; }
-  .page-header { padding-top: 28px; }
+  .topbar { padding: 16px 0; }
+  .event-name { max-width: 180px; font-size: 13px; }
+  .sound-button { padding: 9px 12px; font-size: 12px; }
+  header { padding-top: 26px; }
+  .hero { max-width: 340px; }
 
-  .grid {
-    grid-template-columns: 1fr;
-    gap: 14px;
+  .cards {
+    gap: 9px;
   }
 
-  .prize {
-    display: grid;
-    grid-template-columns: 112px 1fr;
-    grid-template-rows: 1fr auto;
-  }
-
-  .prize img {
-    grid-row: 1 / 3;
-    height: 100%;
-    min-height: 145px;
+  .scratch-card {
+    border-radius: 16px;
   }
 
   .prize-name {
-    padding: 15px 13px;
-    font-size: 16px;
+    font-size: 12px;
+    min-height: 85px;
+    padding: 9px 5px;
   }
 
-  .choose {
-    margin: 0 13px 13px;
-    padding: 11px;
-    font-size: 13px;
+  .cover {
+    gap: 13px;
+    padding: 12px 5px;
   }
 
+  .cover-number {
+    width: 43px;
+    height: 43px;
+    font-size: 22px;
+  }
+
+  .cover-title { font-size: 13px; }
+  .cover-hint { font-size: 10px; padding: 8px 7px; }
   .result { padding: 24px 17px; }
   .result p { font-size: 17px; }
   .status { font-size: 14px; }
@@ -434,50 +446,27 @@ footer {
 </head>
 
 <body>
-
-<!-- Áudios -->
-<audio id="music" src="musica-inicial.mp3" preload="auto" loop></audio>
-<audio id="wrongSound" src="esgotado.mp3" preload="auto"></audio>
-<audio id="winSound" src="comemoracao.mp3" preload="auto"></audio>
-
-<!-- Entrada: o primeiro toque permite iniciar a música. -->
-<section class="intro container" id="intro">
+<main class="container">
   <div class="topbar">
     <p class="event-name">Festa de final de ano do Vakinha</p>
-    <span class="pill">2026</span>
-  </div>
-
-  <div class="intro-content">
-    <h1>Quando a<br>gente<br>se junta,</h1>
-    <p class="support">coisas boas acontecem.</p>
-
-    <button class="primary" id="enterButton" type="button">
-      Entrar na brincadeira
-    </button>
-
-    <p class="small">
-      Uma surpresa espera por você. Entre com o som ligado!
-    </p>
-  </div>
-</section>
-
-<!-- Página da brincadeira -->
-<main class="container" id="game" hidden>
-  <div class="topbar">
-    <p class="event-name">Festa de final de ano do Vakinha</p>
-
-    <button class="sound-button" id="soundButton"
+    <button class="sound-button" id="muteButton"
             type="button" aria-pressed="false">
       Silenciar som
     </button>
   </div>
 
-  <header class="page-header">
-    <h1 id="pageTitle" tabindex="-1">Seu prêmio<br>está aqui.</h1>
+  <header>
+    <h1 id="pageTitle">Seu prêmio<br>está aqui.</h1>
     <p class="support" id="subtitle">
-      vamos descobrir qual é?
+      escolha uma raspadinha e descubra.
     </p>
   </header>
+
+  <div class="music-area" id="musicArea">
+    <button class="sound-button" id="musicButton" type="button">
+      Ativar música
+    </button>
+  </div>
 
   <div class="hero waiting" id="hero"
        role="img" aria-label="Vaquinha torcendo por você">
@@ -489,119 +478,153 @@ footer {
     A vaquinha está na torcida por você!
   </p>
 
-  <!-- Os prêmios começam ocultos. -->
-  <section class="discover" id="discover">
-    <button class="primary" id="discoverButton" type="button">
-      Descubra seu prêmio
-    </button>
-    <p class="small">Toque no botão para ver as opções.</p>
-  </section>
+  <section class="cards-section" id="cardsSection"
+           aria-labelledby="cardsTitle">
+    <h2 id="cardsTitle">Qual vai ser a sua?</h2>
+    <p class="instructions">
+      Toque em um dos cartões para revelar o prêmio.
+    </p>
 
-  <!-- Opções -->
-  <section class="prizes" id="prizes" hidden
-           aria-labelledby="prizesTitle">
-    <h2 class="section-title" id="prizesTitle" tabindex="-1">
-      Escolha seu prêmio
-    </h2>
-
-    <div class="grid">
-      <button class="prize" type="button" data-prize="farofa">
-        <img src="farofa.png" alt="Farofa temperada Yka">
-        <span class="prize-name">
+    <div class="cards">
+      <button class="scratch-card" type="button"
+              data-prize="farofa"
+              aria-label="Revelar raspadinha 1">
+        <img class="prize-image" src="farofa.png" alt="">
+        <span class="prize-name" aria-hidden="true">
           Farofa temperada Yka — 180 g
         </span>
-        <span class="choose">Quero esse prêmio</span>
+        <span class="cover" aria-hidden="true">
+          <span class="cover-number">1</span>
+          <span class="cover-title">PRÊMIO<br>SURPRESA</span>
+          <span class="cover-hint">Toque para revelar</span>
+        </span>
       </button>
 
-      <button class="prize" type="button" data-prize="salgadinho">
-        <img src="salgadinho.png"
-             alt="Salgadinho Cristal sabor cebola">
-        <span class="prize-name">
+      <button class="scratch-card" type="button"
+              data-prize="salgadinho"
+              aria-label="Revelar raspadinha 2">
+        <img class="prize-image" src="salgadinho.png" alt="">
+        <span class="prize-name" aria-hidden="true">
           Meio pacote de salgadinho Cristal sabor cebola
         </span>
-        <span class="choose">Quero esse prêmio</span>
+        <span class="cover" aria-hidden="true">
+          <span class="cover-number">2</span>
+          <span class="cover-title">PRÊMIO<br>SURPRESA</span>
+          <span class="cover-hint">Toque para revelar</span>
+        </span>
       </button>
 
-      <button class="prize" type="button" data-prize="mochila">
-        <img src="mochila.png"
-             alt="Mochila personalizada Vakinha">
-        <span class="prize-name">
+      <button class="scratch-card" type="button"
+              data-prize="mochila"
+              aria-label="Revelar raspadinha 3">
+        <img class="prize-image" src="mochila.png" alt="">
+        <span class="prize-name" aria-hidden="true">
           Mochila nylon personalizada Vakinha
         </span>
-        <span class="choose">Quero esse prêmio</span>
+        <span class="cover" aria-hidden="true">
+          <span class="cover-number">3</span>
+          <span class="cover-title">PRÊMIO<br>SURPRESA</span>
+          <span class="cover-hint">Toque para revelar</span>
+        </span>
       </button>
     </div>
   </section>
 
-  <!-- Resultado -->
   <section class="result" id="result"
            aria-live="polite" aria-atomic="true" hidden>
     <h2 id="resultTitle" tabindex="-1"></h2>
     <p id="resultMessage"></p>
-
-    <button class="primary" id="retryButton" type="button" hidden>
+    <button class="primary" id="retryButton"
+            type="button" hidden>
       Tentar novamente
     </button>
   </section>
 
-  <!-- Alternativa caso o navegador bloqueie a reprodução. -->
-  <div class="audio-help" id="audioHelp" hidden>
-    <button id="replayButton" type="button">
-      Toque para ouvir o áudio
-    </button>
+  <p class="sound-status" id="soundStatus"
+     role="status" hidden></p>
+
+  <div class="audio-fallback" id="audioFallback" hidden>
+    <audio id="music" src="musica-inicial.mp3"
+           preload="auto" loop controls hidden></audio>
+    <audio id="wrongSound" src="esgotado.mp3"
+           preload="auto" controls hidden></audio>
+    <audio id="winSound" src="comemoracao.mp3"
+           preload="auto" controls hidden></audio>
   </div>
 
   <footer>
-    Uma surpresa para quem faz parte dessa história.
+    Quando a gente se junta, coisas boas acontecem.
   </footer>
 </main>
 
 <script>
-const intro = document.getElementById("intro");
-const game = document.getElementById("game");
-const enterButton = document.getElementById("enterButton");
-const discover = document.getElementById("discover");
-const discoverButton = document.getElementById("discoverButton");
-
 const hero = document.getElementById("hero");
-const statusText = document.getElementById("status");
 const pageTitle = document.getElementById("pageTitle");
 const subtitle = document.getElementById("subtitle");
+const statusText = document.getElementById("status");
 
-const prizes = document.getElementById("prizes");
-const prizesTitle = document.getElementById("prizesTitle");
+const cardsSection = document.getElementById("cardsSection");
+const cards = [...document.querySelectorAll(".scratch-card")];
+
 const result = document.getElementById("result");
 const resultTitle = document.getElementById("resultTitle");
 const resultMessage = document.getElementById("resultMessage");
 const retryButton = document.getElementById("retryButton");
 
+const musicArea = document.getElementById("musicArea");
+const musicButton = document.getElementById("musicButton");
+const muteButton = document.getElementById("muteButton");
+
 const music = document.getElementById("music");
 const wrongSound = document.getElementById("wrongSound");
 const winSound = document.getElementById("winSound");
-const soundButton = document.getElementById("soundButton");
 
-const audioHelp = document.getElementById("audioHelp");
-const replayButton = document.getElementById("replayButton");
+const soundStatus = document.getElementById("soundStatus");
+const audioFallback = document.getElementById("audioFallback");
 const allAudio = [music, wrongSound, winSound];
 
 const reducedMotion = window.matchMedia(
   "(prefers-reduced-motion: reduce)"
 );
 
-let phase = "intro";
+let phase = "choosing";
 let muted = false;
-let currentAudio = null;
-let lastChoice = null;
+let currentAudio = music;
 let playbackRequest = 0;
+let lastChoice = null;
 
 music.volume = 0.3;
 wrongSound.volume = 0.9;
 winSound.volume = 0.9;
 
+function clearAudioNotice() {
+  soundStatus.hidden = true;
+  audioFallback.hidden = true;
+  allAudio.forEach(audio => {
+    audio.hidden = true;
+  });
+}
+
+function showAudioProblem(audio, error) {
+  if (muted || audio !== currentAudio) return;
+
+  const unavailable =
+    audio.error ||
+    (error && error.name === "NotSupportedError");
+
+  soundStatus.textContent = unavailable
+    ? "Áudio indisponível no momento."
+    : "Se o som não começou, toque no botão de reprodução abaixo.";
+
+  soundStatus.hidden = false;
+  audioFallback.hidden = false;
+  audio.hidden = false;
+}
+
 function playAudio(audio, restart = true) {
   const request = ++playbackRequest;
   currentAudio = audio;
-  audioHelp.hidden = true;
+  clearAudioNotice();
 
   allAudio.forEach(item => {
     item.pause();
@@ -609,35 +632,98 @@ function playAudio(audio, restart = true) {
   });
 
   if (restart) {
-    audio.currentTime = 0;
+    try {
+      audio.currentTime = 0;
+    } catch (error) {
+      // O arquivo pode ainda estar carregando.
+    }
   }
 
   if (muted) return;
 
+  // Executado diretamente no clique para liberar o som no celular.
   const attempt = audio.play();
 
   if (attempt) {
-    attempt.catch(() => {
-      if (request === playbackRequest && !muted) {
-        audioHelp.hidden = false;
+    attempt.catch(error => {
+      if (request === playbackRequest) {
+        showAudioProblem(audio, error);
       }
     });
   }
 }
 
+allAudio.forEach(audio => {
+  audio.addEventListener("error", () => {
+    if (audio === currentAudio) {
+      showAudioProblem(audio, audio.error);
+    }
+  });
+});
+
+music.addEventListener("play", () => {
+  musicButton.textContent = "Pausar música";
+});
+
+music.addEventListener("pause", () => {
+  musicButton.textContent = "Ativar música";
+});
+
+musicButton.addEventListener("click", () => {
+  if (phase !== "choosing") return;
+
+  if (!music.paused) {
+    music.pause();
+    return;
+  }
+
+  if (muted) {
+    muted = false;
+    allAudio.forEach(audio => {
+      audio.muted = false;
+    });
+    muteButton.textContent = "Silenciar som";
+    muteButton.setAttribute("aria-pressed", "false");
+  }
+
+  playAudio(music, false);
+});
+
+muteButton.addEventListener("click", () => {
+  muted = !muted;
+
+  allAudio.forEach(audio => {
+    audio.muted = muted;
+  });
+
+  muteButton.textContent = muted
+    ? "Ativar som"
+    : "Silenciar som";
+
+  muteButton.setAttribute("aria-pressed", String(muted));
+
+  if (muted) {
+    playbackRequest++;
+    allAudio.forEach(audio => audio.pause());
+    clearAudioNotice();
+  } else if (currentAudio) {
+    playAudio(currentAudio, false);
+  }
+});
+
 function setCow(state) {
   hero.className = "hero " + state;
 
-  const descriptions = {
+  const labels = {
     waiting: "Vaquinha torcendo por você",
     sad: "Vaquinha triste",
     happy: "Vaquinha dançando de alegria"
   };
 
-  hero.setAttribute("aria-label", descriptions[state]);
+  hero.setAttribute("aria-label", labels[state]);
 }
 
-function scrollTo(element) {
+function scrollToElement(element) {
   element.scrollIntoView({
     behavior: reducedMotion.matches ? "auto" : "smooth",
     block: "start"
@@ -668,73 +754,58 @@ function celebrate() {
   }
 }
 
-enterButton.addEventListener("click", () => {
-  if (phase !== "intro") return;
-
-  phase = "welcome";
-  intro.hidden = true;
-  game.hidden = false;
-
-  playAudio(music);
-  pageTitle.focus({ preventScroll: true });
-  window.scrollTo(0, 0);
-});
-
-discoverButton.addEventListener("click", () => {
-  if (phase !== "welcome") return;
-
-  phase = "choosing";
-  discover.hidden = true;
-  prizes.hidden = false;
-
-  subtitle.textContent = "qual deles vai ser o seu?";
-  prizesTitle.focus({ preventScroll: true });
-  scrollTo(prizes);
-});
-
-document.querySelectorAll("[data-prize]").forEach(button => {
-  button.addEventListener("click", () => {
+cards.forEach(card => {
+  card.addEventListener("click", () => {
     if (phase !== "choosing") return;
 
-    lastChoice = button;
-    const won = button.dataset.prize === "mochila";
+    phase = "revealing";
+    lastChoice = card;
 
-    phase = won ? "won" : "wrong";
-    prizes.hidden = true;
-    result.hidden = false;
-    retryButton.hidden = won;
+    const won = card.dataset.prize === "mochila";
 
-    if (won) {
-      setCow("happy");
+    cards.forEach(item => {
+      item.disabled = true;
+    });
 
-      pageTitle.textContent = "É seu!";
-      subtitle.textContent = "agora é só comemorar.";
-      statusText.textContent = "Você ganhou a mochila Vakinha!";
+    card.classList.add("revealed");
+    musicArea.hidden = true;
 
-      resultTitle.textContent = "Parabéns!";
-      resultMessage.textContent =
-        "Procure o Departamento de Pessoal na sexta-feira (18/12) " +
-        "para resgatar o seu prêmio. Feliz Natal!";
+    // O áudio começa no próprio clique, antes da transição.
+    playAudio(won ? winSound : wrongSound);
 
-      playAudio(winSound);
-      celebrate();
-    } else {
-      setCow("sad");
+    setTimeout(() => {
+      phase = won ? "won" : "wrong";
+      cardsSection.hidden = true;
+      result.hidden = false;
+      retryButton.hidden = won;
 
-      pageTitle.textContent = "Foi por pouco!";
-      subtitle.textContent = "ainda tem surpresa esperando.";
-      statusText.textContent = "A vaquinha sentiu essa…";
+      if (won) {
+        setCow("happy");
+        pageTitle.textContent = "É seu!";
+        subtitle.textContent = "agora é só comemorar.";
+        statusText.textContent = "Você ganhou a mochila Vakinha!";
 
-      resultTitle.textContent = "Esse brinde está esgotado!";
-      resultMessage.textContent =
-        "Infelizmente a procura por esse item foi muito alta e o item " +
-        "está esgotado. Tente novamente";
+        resultTitle.textContent = "Parabéns!";
+        resultMessage.textContent =
+          "Procure o Departamento de Pessoal na sexta-feira (18/12) " +
+          "para resgatar o seu prêmio. Feliz Natal!";
 
-      playAudio(wrongSound);
-    }
+        celebrate();
+      } else {
+        setCow("sad");
+        pageTitle.textContent = "Foi por pouco!";
+        subtitle.textContent = "ainda tem surpresa esperando.";
+        statusText.textContent = "Vamos tentar outra raspadinha?";
 
-    resultTitle.focus({ preventScroll: true });
-    scrollTo(hero);
+        resultTitle.textContent = "Esse brinde está esgotado!";
+        resultMessage.textContent =
+          "Infelizmente a procura por esse item foi muito alta e o item " +
+          "está esgotado. Tente novamente";
+      }
+
+      resultTitle.focus({ preventScroll: true });
+      scrollToElement(hero);
+    }, reducedMotion.matches ? 0 : 650);
   });
 });
 
@@ -743,12 +814,17 @@ retryButton.addEventListener("click", () => {
 
   phase = "choosing";
   result.hidden = true;
-  prizes.hidden = false;
+  cardsSection.hidden = false;
+  musicArea.hidden = false;
+
+  cards.forEach(card => {
+    card.classList.remove("revealed");
+    card.disabled = false;
+  });
 
   setCow("waiting");
-
-  pageTitle.textContent = "Vamos de novo!";
-  subtitle.textContent = "seu prêmio está esperando.";
+  pageTitle.innerHTML = "Seu prêmio<br>está aqui.";
+  subtitle.textContent = "escolha outra raspadinha e descubra.";
   statusText.textContent = "A vaquinha continua na torcida por você!";
 
   playAudio(music);
@@ -757,35 +833,7 @@ retryButton.addEventListener("click", () => {
     lastChoice.focus({ preventScroll: true });
   }
 
-  scrollTo(prizes);
-});
-
-soundButton.addEventListener("click", () => {
-  muted = !muted;
-
-  allAudio.forEach(audio => {
-    audio.muted = muted;
-  });
-
-  soundButton.textContent = muted
-    ? "Ativar som"
-    : "Silenciar som";
-
-  soundButton.setAttribute("aria-pressed", String(muted));
-
-  if (muted) {
-    playbackRequest++;
-    allAudio.forEach(audio => audio.pause());
-    audioHelp.hidden = true;
-  } else if (currentAudio) {
-    playAudio(currentAudio, false);
-  }
-});
-
-replayButton.addEventListener("click", () => {
-  if (currentAudio) {
-    playAudio(currentAudio);
-  }
+  scrollToElement(cardsSection);
 });
 </script>
 </body>
