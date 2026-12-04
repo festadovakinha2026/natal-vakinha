@@ -850,7 +850,10 @@ cards.forEach(card => {
     resultImage.alt = prize.name;
     prizeName.textContent = prize.name;
 
-    retryButton.hidden = prize.won;
+    retryButton.hidden = false;
+retryButton.textContent = prize.won
+  ? "Brinque novamente"
+  : "Tentar novamente";
 
     if (prize.won) {
       resultTitle.textContent = "Parabéns!";
@@ -887,7 +890,7 @@ cards.forEach(card => {
 });
 
 retryButton.addEventListener("click", () => {
-  if (phase !== "wrong") return;
+  if (phase !== "wrong" && phase !== "won") return;
 
   phase = "choosing";
   showScreen(chooseScreen, chooseTitle);
