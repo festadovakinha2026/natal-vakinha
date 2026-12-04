@@ -3,81 +3,171 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#000000">
 <title>Festa de final de ano do Vakinha</title>
 
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@700&family=Montserrat:ital,wght@0,900;1,800&display=swap" rel="stylesheet">
+
 <style>
+:root {
+  --verde: #B1FA46;
+  --preto: #000000;
+  --branco: #FFFFFF;
+  --grafite: #262626;
+}
+
 * { box-sizing: border-box; }
 
 body {
   margin: 0;
-  min-height: 100vh;
-  font-family: Arial, Helvetica, sans-serif;
-  color: #fff9df;
-  background:
-    radial-gradient(ellipse at 10% 0%, #32572b, transparent 45%),
-    radial-gradient(ellipse at 95% 35%, #173c23, transparent 45%),
-    #002616;
+  background: var(--preto);
+  color: var(--branco);
+  font-family: "Lato", Arial, sans-serif;
+  font-weight: 700;
 }
 
-.lights {
-  height: 38px;
-  background:
-    radial-gradient(
-      ellipse at center,
-      #fff9cb 0 12%, #ffcc56 15%,
-      #ffb62455 27%, transparent 65%
-    ) 0 0 / 75px 45px repeat-x;
+[hidden] { display: none !important; }
+
+button {
+  font: inherit;
+  cursor: pointer;
 }
 
-main {
-  max-width: 960px;
-  margin: 12px auto 30px;
-  border: 1px solid #d5bc7399;
-  border-radius: 26px;
-  overflow: hidden;
-  background: #002719;
-  box-shadow: 0 20px 80px #0006;
+button:focus-visible {
+  outline: 3px solid var(--branco);
+  outline-offset: 5px;
 }
 
-header {
-  padding: 30px 20px 20px;
-  text-align: center;
+.container {
+  width: min(100% - 32px, 1000px);
+  margin: auto;
 }
 
-.eyebrow {
-  color: #f3d58c;
-  text-transform: uppercase;
-  letter-spacing: 3px;
-  font-size: 12px;
-  font-weight: bold;
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 22px 0;
+  border-bottom: 1px solid var(--grafite);
 }
 
-h1 {
-  font-size: clamp(27px, 6vw, 49px);
-  line-height: 1.1;
-  margin: 16px 0 10px;
-}
-
-.brand { color: #00cc68; }
-
-header p {
-  font-size: clamp(20px, 4vw, 28px);
+.event-name {
   margin: 0;
-  color: #f3d58c;
+  font-size: 15px;
 }
 
-/* Área da vaquinha */
+.pill {
+  display: inline-block;
+  padding: 10px 17px;
+  border-radius: 999px;
+  background: var(--verde);
+  color: var(--preto);
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.sound-button {
+  border: 1px solid var(--verde);
+  border-radius: 999px;
+  padding: 10px 16px;
+  background: transparent;
+  color: var(--verde);
+  white-space: nowrap;
+}
+
+h1, h2, .big-title {
+  font-family: "Montserrat", Arial, sans-serif;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: -.055em;
+  line-height: .95;
+}
+
+.support {
+  font-family: "Montserrat", Arial, sans-serif;
+  font-weight: 800;
+  font-style: italic;
+  line-height: 1.25;
+}
+
+.intro {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+}
+
+.intro-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 55px 0;
+}
+
+.intro h1 {
+  font-size: clamp(44px, 9vw, 100px);
+  max-width: 850px;
+  margin: 25px 0 18px;
+  color: var(--verde);
+}
+
+.intro .support {
+  font-size: clamp(25px, 5vw, 45px);
+  margin: 0 0 35px;
+}
+
+.primary {
+  padding: 18px 28px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--verde);
+  color: var(--preto);
+  font-weight: 700;
+  font-size: 18px;
+  transition: transform .2s;
+}
+
+.primary:hover { transform: translateY(-3px); }
+
+.small {
+  color: #cccccc;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.intro .small { margin-top: 18px; }
+
+.page-header {
+  text-align: center;
+  padding: 36px 0 12px;
+}
+
+.page-header h1 {
+  color: var(--verde);
+  font-size: clamp(34px, 7vw, 65px);
+  margin: 0 0 16px;
+}
+
+.page-header .support {
+  margin: 0;
+  font-size: clamp(18px, 4vw, 26px);
+}
+
+/* Animações: imagem com quatro colunas e quatro linhas. */
 .hero {
   position: relative;
   width: min(100%, 500px);
   aspect-ratio: 1.15;
-  margin: auto;
+  margin: 10px auto 0;
   overflow: hidden;
-  border-radius: 24px;
+  background: var(--preto);
   scroll-margin-top: 12px;
 }
 
-/* A imagem nova tem quatro colunas e quatro linhas. */
 .sprite {
   position: absolute;
   top: 0;
@@ -88,6 +178,7 @@ header p {
   background-image: url("vaca-reacoes.png?v=8");
   background-size: 400% 400%;
   background-repeat: no-repeat;
+  filter: grayscale(1);
 }
 
 .hero.waiting .sprite {
@@ -100,7 +191,6 @@ header p {
   animation: tristeza8 1.4s steps(1, end) infinite;
 }
 
-/* Torcida: os oito quadros das duas primeiras linhas. */
 @keyframes torcida8 {
   0%    { background-position: 0% 0%; }
   12.5% { background-position: 33.333333% 0%; }
@@ -113,7 +203,6 @@ header p {
   100%  { background-position: 0% 0%; }
 }
 
-/* Tristeza: os oito quadros das duas últimas linhas. */
 @keyframes tristeza8 {
   0%    { background-position: 0% 66.666667%; }
   12.5% { background-position: 33.333333% 66.666667%; }
@@ -126,13 +215,13 @@ header p {
   100%  { background-position: 0% 66.666667%; }
 }
 
-/* Comemoração com o GIF original. */
 .dance {
   display: none;
   width: 100%;
   height: 100%;
   object-fit: cover;
   object-position: 50% 48%;
+  filter: grayscale(1);
 }
 
 .hero.happy {
@@ -147,48 +236,58 @@ header p {
   content: "";
   position: absolute;
   inset: 0;
-  box-shadow: inset 0 0 28px 16px #002719;
+  box-shadow: inset 0 0 35px 20px var(--preto);
   pointer-events: none;
 }
 
 .status {
+  margin: 0 0 23px;
   text-align: center;
-  color: #f3d58c;
-  margin: 8px 15px 24px;
-  font-size: 15px;
+  color: var(--verde);
+  line-height: 1.5;
 }
 
-.prizes { padding: 0 26px 30px; }
+.discover {
+  text-align: center;
+  padding: 0 0 35px;
+}
+
+.discover .small { margin-bottom: 0; }
+
+.prizes {
+  padding: 5px 0 35px;
+  scroll-margin-top: 20px;
+}
+
+.section-title {
+  margin: 0 0 22px;
+  text-align: center;
+  color: var(--verde);
+  font-size: clamp(25px, 5vw, 38px);
+}
 
 .grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px;
+  gap: 18px;
 }
 
 .prize {
   display: flex;
   flex-direction: column;
   padding: 0;
-  background: #fff9ec;
-  color: #123523;
-  border: 2px solid transparent;
-  border-radius: 18px;
+  background: var(--grafite);
+  color: var(--branco);
+  border: 2px solid var(--grafite);
+  border-radius: 22px;
   overflow: hidden;
-  cursor: pointer;
-  font: inherit;
   text-align: left;
   transition: transform .2s, border-color .2s;
 }
 
 .prize:hover {
   transform: translateY(-4px);
-  border-color: #f3d58c;
-}
-
-button:focus-visible {
-  outline: 3px solid #f3d58c;
-  outline-offset: 4px;
+  border-color: var(--verde);
 }
 
 .prize img {
@@ -197,65 +296,67 @@ button:focus-visible {
   object-fit: cover;
 }
 
-.name {
+.prize-name {
   display: block;
-  padding: 16px 14px 10px;
-  font-size: 17px;
-  font-weight: bold;
+  padding: 17px 15px;
+  font-size: 18px;
   line-height: 1.35;
 }
 
 .choose {
   display: block;
-  margin: auto 14px 14px;
-  padding: 11px;
-  background: #006f3c;
-  border-radius: 9px;
-  color: white;
+  margin: auto 15px 15px;
+  padding: 12px;
+  border-radius: 999px;
+  background: var(--verde);
+  color: var(--preto);
   text-align: center;
-  font-size: 14px;
-  font-weight: bold;
+  font-size: 15px;
 }
 
 .result {
-  margin: 0 26px 25px;
-  padding: 24px;
+  max-width: 720px;
+  margin: 0 auto 35px;
+  padding: 28px 24px;
+  border: 2px solid var(--verde);
+  border-radius: 25px;
+  background: var(--grafite);
   text-align: center;
-  border-radius: 18px;
-  border: 1px solid #e6cb7c;
-  background: #123d2b;
 }
 
-[hidden] { display: none !important; }
-
 .result h2 {
-  color: #f3d58c;
-  margin: 0 0 12px;
+  color: var(--verde);
+  font-size: clamp(30px, 6vw, 48px);
+  margin: 0 0 18px;
 }
 
 .result p {
-  font-size: 18px;
-  line-height: 1.6;
   margin: 0;
+  font-size: 19px;
+  line-height: 1.6;
 }
 
-.retry {
-  margin-top: 20px;
-  padding: 13px 24px;
-  border: 0;
-  border-radius: 10px;
-  background: #f3d58c;
-  color: #123523;
-  font: inherit;
-  font-weight: bold;
-  cursor: pointer;
+.result .primary { margin-top: 24px; }
+
+.audio-help {
+  text-align: center;
+  margin: 0 auto 25px;
+}
+
+.audio-help button {
+  border: 1px solid var(--verde);
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--verde);
 }
 
 footer {
+  border-top: 1px solid var(--grafite);
   text-align: center;
-  color: #d4c695;
-  padding: 0 15px 24px;
-  font-size: 12px;
+  padding: 22px 0;
+  color: #cccccc;
+  font-size: 13px;
 }
 
 .confetti {
@@ -275,14 +376,18 @@ footer {
 }
 
 @media (max-width: 600px) {
-  main {
-    margin: 8px 10px 20px;
-    border-radius: 21px;
-  }
+  .container { width: calc(100% - 28px); }
+  .topbar { padding: 17px 0; }
+  .event-name { font-size: 13px; max-width: 170px; }
+  .pill { font-size: 11px; padding: 9px 12px; }
+  .sound-button { font-size: 12px; padding: 9px 12px; }
+  .intro-content { padding: 35px 0; }
+  .page-header { padding-top: 28px; }
 
-  header { padding-top: 25px; }
-  .grid { grid-template-columns: 1fr; gap: 13px; }
-  .prizes { padding: 0 17px 24px; }
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
 
   .prize {
     display: grid;
@@ -293,25 +398,23 @@ footer {
   .prize img {
     grid-row: 1 / 3;
     height: 100%;
-    min-height: 138px;
+    min-height: 145px;
   }
 
-  .name {
+  .prize-name {
+    padding: 15px 13px;
     font-size: 16px;
-    padding: 14px 12px 10px;
   }
 
   .choose {
-    margin: 0 12px 12px;
+    margin: 0 13px 13px;
+    padding: 11px;
     font-size: 13px;
   }
 
-  .result {
-    margin: 0 17px 24px;
-    padding: 20px 16px;
-  }
-
+  .result { padding: 24px 17px; }
   .result p { font-size: 17px; }
+  .status { font-size: 14px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -319,21 +422,61 @@ footer {
     animation: none !important;
     transition: none !important;
   }
+
+  .hero.happy .dance { display: none; }
+
+  .hero.happy .sprite {
+    display: block;
+    background-position: 0% 0%;
+  }
 }
 </style>
 </head>
 
 <body>
-<div class="lights" aria-hidden="true"></div>
 
-<main>
-  <header>
-    <div class="eyebrow">É hora de celebrar!</div>
-    <h1>
-      Festa de final de ano<br>
-      do <span class="brand">Vakinha</span>
-    </h1>
-    <p>Escolha aqui o seu prêmio</p>
+<!-- Áudios -->
+<audio id="music" src="musica-inicial.mp3" preload="auto" loop></audio>
+<audio id="wrongSound" src="esgotado.mp3" preload="auto"></audio>
+<audio id="winSound" src="comemoracao.mp3" preload="auto"></audio>
+
+<!-- Entrada: o primeiro toque permite iniciar a música. -->
+<section class="intro container" id="intro">
+  <div class="topbar">
+    <p class="event-name">Festa de final de ano do Vakinha</p>
+    <span class="pill">2026</span>
+  </div>
+
+  <div class="intro-content">
+    <h1>Quando a<br>gente<br>se junta,</h1>
+    <p class="support">coisas boas acontecem.</p>
+
+    <button class="primary" id="enterButton" type="button">
+      Entrar na brincadeira
+    </button>
+
+    <p class="small">
+      Uma surpresa espera por você. Entre com o som ligado!
+    </p>
+  </div>
+</section>
+
+<!-- Página da brincadeira -->
+<main class="container" id="game" hidden>
+  <div class="topbar">
+    <p class="event-name">Festa de final de ano do Vakinha</p>
+
+    <button class="sound-button" id="soundButton"
+            type="button" aria-pressed="false">
+      Silenciar som
+    </button>
+  </div>
+
+  <header class="page-header">
+    <h1 id="pageTitle" tabindex="-1">Seu prêmio<br>está aqui.</h1>
+    <p class="support" id="subtitle">
+      vamos descobrir qual é?
+    </p>
   </header>
 
   <div class="hero waiting" id="hero"
@@ -346,23 +489,25 @@ footer {
     A vaquinha está na torcida por você!
   </p>
 
-  <section class="result" id="result"
-           aria-live="polite" aria-atomic="true" hidden>
-    <h2 id="resultTitle" tabindex="-1"></h2>
-    <p id="resultMessage"></p>
-
-    <button class="retry" id="retry" type="button">
-      Tentar novamente
+  <!-- Os prêmios começam ocultos. -->
+  <section class="discover" id="discover">
+    <button class="primary" id="discoverButton" type="button">
+      Descubra seu prêmio
     </button>
+    <p class="small">Toque no botão para ver as opções.</p>
   </section>
 
-  <section class="prizes" id="prizes"
-           aria-label="Escolha seu prêmio">
-    <div class="grid">
+  <!-- Opções -->
+  <section class="prizes" id="prizes" hidden
+           aria-labelledby="prizesTitle">
+    <h2 class="section-title" id="prizesTitle" tabindex="-1">
+      Escolha seu prêmio
+    </h2>
 
+    <div class="grid">
       <button class="prize" type="button" data-prize="farofa">
         <img src="farofa.png" alt="Farofa temperada Yka">
-        <span class="name">
+        <span class="prize-name">
           Farofa temperada Yka — 180 g
         </span>
         <span class="choose">Quero esse prêmio</span>
@@ -371,7 +516,7 @@ footer {
       <button class="prize" type="button" data-prize="salgadinho">
         <img src="salgadinho.png"
              alt="Salgadinho Cristal sabor cebola">
-        <span class="name">
+        <span class="prize-name">
           Meio pacote de salgadinho Cristal sabor cebola
         </span>
         <span class="choose">Quero esse prêmio</span>
@@ -380,51 +525,135 @@ footer {
       <button class="prize" type="button" data-prize="mochila">
         <img src="mochila.png"
              alt="Mochila personalizada Vakinha">
-        <span class="name">
+        <span class="prize-name">
           Mochila nylon personalizada Vakinha
         </span>
         <span class="choose">Quero esse prêmio</span>
       </button>
-
     </div>
   </section>
 
+  <!-- Resultado -->
+  <section class="result" id="result"
+           aria-live="polite" aria-atomic="true" hidden>
+    <h2 id="resultTitle" tabindex="-1"></h2>
+    <p id="resultMessage"></p>
+
+    <button class="primary" id="retryButton" type="button" hidden>
+      Tentar novamente
+    </button>
+  </section>
+
+  <!-- Alternativa caso o navegador bloqueie a reprodução. -->
+  <div class="audio-help" id="audioHelp" hidden>
+    <button id="replayButton" type="button">
+      Toque para ouvir o áudio
+    </button>
+  </div>
+
   <footer>
-    Uma surpresa de Natal para quem faz parte dessa história.
+    Uma surpresa para quem faz parte dessa história.
   </footer>
 </main>
 
 <script>
+const intro = document.getElementById("intro");
+const game = document.getElementById("game");
+const enterButton = document.getElementById("enterButton");
+const discover = document.getElementById("discover");
+const discoverButton = document.getElementById("discoverButton");
+
 const hero = document.getElementById("hero");
 const statusText = document.getElementById("status");
+const pageTitle = document.getElementById("pageTitle");
+const subtitle = document.getElementById("subtitle");
+
 const prizes = document.getElementById("prizes");
+const prizesTitle = document.getElementById("prizesTitle");
 const result = document.getElementById("result");
 const resultTitle = document.getElementById("resultTitle");
 const resultMessage = document.getElementById("resultMessage");
-const retry = document.getElementById("retry");
+const retryButton = document.getElementById("retryButton");
+
+const music = document.getElementById("music");
+const wrongSound = document.getElementById("wrongSound");
+const winSound = document.getElementById("winSound");
+const soundButton = document.getElementById("soundButton");
+
+const audioHelp = document.getElementById("audioHelp");
+const replayButton = document.getElementById("replayButton");
+const allAudio = [music, wrongSound, winSound];
 
 const reducedMotion = window.matchMedia(
   "(prefers-reduced-motion: reduce)"
 );
 
+let phase = "intro";
+let muted = false;
+let currentAudio = null;
 let lastChoice = null;
+let playbackRequest = 0;
+
+music.volume = 0.3;
+wrongSound.volume = 0.9;
+winSound.volume = 0.9;
+
+function playAudio(audio, restart = true) {
+  const request = ++playbackRequest;
+  currentAudio = audio;
+  audioHelp.hidden = true;
+
+  allAudio.forEach(item => {
+    item.pause();
+    item.muted = muted;
+  });
+
+  if (restart) {
+    audio.currentTime = 0;
+  }
+
+  if (muted) return;
+
+  const attempt = audio.play();
+
+  if (attempt) {
+    attempt.catch(() => {
+      if (request === playbackRequest && !muted) {
+        audioHelp.hidden = false;
+      }
+    });
+  }
+}
+
+function setCow(state) {
+  hero.className = "hero " + state;
+
+  const descriptions = {
+    waiting: "Vaquinha torcendo por você",
+    sad: "Vaquinha triste",
+    happy: "Vaquinha dançando de alegria"
+  };
+
+  hero.setAttribute("aria-label", descriptions[state]);
+}
+
+function scrollTo(element) {
+  element.scrollIntoView({
+    behavior: reducedMotion.matches ? "auto" : "smooth",
+    block: "start"
+  });
+}
 
 function celebrate() {
   if (reducedMotion.matches) return;
 
-  const colors = [
-    "#f3d58c",
-    "#00be61",
-    "#ffffff",
-    "#e9ae35"
-  ];
+  const colors = ["#B1FA46", "#FFFFFF", "#777777"];
 
-  for (let i = 0; i < 55; i++) {
+  for (let i = 0; i < 60; i++) {
     const piece = document.createElement("span");
 
     piece.className = "confetti";
     piece.setAttribute("aria-hidden", "true");
-
     piece.style.left = Math.random() * 100 + "vw";
     piece.style.background = colors[i % colors.length];
     piece.style.animationDelay = Math.random() * 0.7 + "s";
@@ -435,78 +664,127 @@ function celebrate() {
     );
 
     document.body.appendChild(piece);
-
-    setTimeout(() => {
-      piece.remove();
-    }, 4500);
+    setTimeout(() => piece.remove(), 4500);
   }
 }
 
+enterButton.addEventListener("click", () => {
+  if (phase !== "intro") return;
+
+  phase = "welcome";
+  intro.hidden = true;
+  game.hidden = false;
+
+  playAudio(music);
+  pageTitle.focus({ preventScroll: true });
+  window.scrollTo(0, 0);
+});
+
+discoverButton.addEventListener("click", () => {
+  if (phase !== "welcome") return;
+
+  phase = "choosing";
+  discover.hidden = true;
+  prizes.hidden = false;
+
+  subtitle.textContent = "qual deles vai ser o seu?";
+  prizesTitle.focus({ preventScroll: true });
+  scrollTo(prizes);
+});
+
 document.querySelectorAll("[data-prize]").forEach(button => {
   button.addEventListener("click", () => {
-    lastChoice = button;
+    if (phase !== "choosing") return;
 
+    lastChoice = button;
     const won = button.dataset.prize === "mochila";
 
-    hero.className = won ? "hero happy" : "hero sad";
-
-    hero.setAttribute(
-      "aria-label",
-      won
-        ? "Vaquinha dançando de alegria"
-        : "Vaquinha triste"
-    );
-
+    phase = won ? "won" : "wrong";
     prizes.hidden = true;
     result.hidden = false;
-    retry.hidden = won;
+    retryButton.hidden = won;
 
     if (won) {
-      statusText.textContent = "Agora é só comemorar!";
-      resultTitle.textContent = "Parabéns!";
+      setCow("happy");
 
+      pageTitle.textContent = "É seu!";
+      subtitle.textContent = "agora é só comemorar.";
+      statusText.textContent = "Você ganhou a mochila Vakinha!";
+
+      resultTitle.textContent = "Parabéns!";
       resultMessage.textContent =
-        "Procure o Departamento de Pessoal no dia 18/12 (sexta-feira) " +
+        "Procure o Departamento de Pessoal na sexta-feira (18/12) " +
         "para resgatar o seu prêmio. Feliz Natal!";
 
+      playAudio(winSound);
       celebrate();
     } else {
-      statusText.textContent =
-        "Poxa… vamos tentar mais uma vez?";
+      setCow("sad");
 
-      resultTitle.textContent =
-        "Esse item está esgotado!";
+      pageTitle.textContent = "Foi por pouco!";
+      subtitle.textContent = "ainda tem surpresa esperando.";
+      statusText.textContent = "A vaquinha sentiu essa…";
 
+      resultTitle.textContent = "Esse brinde está esgotado!";
       resultMessage.textContent =
         "Infelizmente a procura por esse item foi muito alta e o item " +
         "está esgotado. Tente novamente";
+
+      playAudio(wrongSound);
     }
 
     resultTitle.focus({ preventScroll: true });
-
-    hero.scrollIntoView({
-      behavior: reducedMotion.matches ? "auto" : "smooth",
-      block: "start"
-    });
+    scrollTo(hero);
   });
 });
 
-retry.addEventListener("click", () => {
-  hero.className = "hero waiting";
+retryButton.addEventListener("click", () => {
+  if (phase !== "wrong") return;
 
-  hero.setAttribute(
-    "aria-label",
-    "Vaquinha torcendo por você"
-  );
-
+  phase = "choosing";
   result.hidden = true;
   prizes.hidden = false;
 
-  statusText.textContent =
-    "A vaquinha está na torcida por você!";
+  setCow("waiting");
+
+  pageTitle.textContent = "Vamos de novo!";
+  subtitle.textContent = "seu prêmio está esperando.";
+  statusText.textContent = "A vaquinha continua na torcida por você!";
+
+  playAudio(music);
 
   if (lastChoice) {
     lastChoice.focus({ preventScroll: true });
+  }
+
+  scrollTo(prizes);
+});
+
+soundButton.addEventListener("click", () => {
+  muted = !muted;
+
+  allAudio.forEach(audio => {
+    audio.muted = muted;
+  });
+
+  soundButton.textContent = muted
+    ? "Ativar som"
+    : "Silenciar som";
+
+  soundButton.setAttribute("aria-pressed", String(muted));
+
+  if (muted) {
+    playbackRequest++;
+    allAudio.forEach(audio => audio.pause());
+    audioHelp.hidden = true;
+  } else if (currentAudio) {
+    playAudio(currentAudio, false);
+  }
+});
+
+replayButton.addEventListener("click", () => {
+  if (currentAudio) {
+    playAudio(currentAudio);
   }
 });
 </script>
